@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e1b36" />
+  <title>Study Buddies — Jinwoo &amp; Marin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Cozy lo-fi anime night study room background -->
+    <div class="room-bg" aria-hidden="true"></div>
+    <div class="room-vignette" aria-hidden="true"></div>
+
+    <!-- Floating emotion / spark particles -->
+    <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="top-bar">
+      <div class="mode-switcher" role="tablist" aria-label="Choose study partner">
+        <button class="mode-btn" data-mode="jinwoo" role="tab" aria-selected="false">Jinwoo</button>
+        <button class="mode-btn" data-mode="marin" role="tab" aria-selected="false">Marin</button>
+        <button class="mode-btn active" data-mode="both" role="tab" aria-selected="true">Both</button>
+      </div>
+
+      <div class="top-actions">
+        <button id="muteBtn" class="icon-btn" title="Toggle voice sound" aria-label="Toggle voice sound">
+          <svg id="soundOnIcon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="soundOffIcon" class="hidden" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <button id="settingsBtn" class="icon-btn" title="API Key, Voice & Memory Settings" aria-label="Open Settings">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 .99 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51.99H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51.99z"></path>
+          </svg>
+          <span id="keyDot" class="status-dot" title="API Key status"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Focus Timer + Live Status Strip -->
+    <div class="hud-strip">
+      <div class="timer-pill" role="group" aria-label="Study focus timer">
+        <button id="timerToggleBtn" class="timer-play" title="Start or pause timer" aria-label="Start or pause timer">▶</button>
+        <span id="timerLabel" class="timer-mode">FOCUS</span>
+        <span id="timerDisplay" class="timer-digits">25:00</span>
+        <button id="timerResetBtn" class="timer-reset" title="Switch Focus/Break" aria-label="Switch Focus or Break">↻</button>
+      </div>
+
+      <div id="statusPill" class="status-pill hidden">
+        <span class="pulse-dot"></span>
+        <span id="statusText">Recording...</span>
+      </div>
+    </div>
+
+    <!-- Main Character Stage -->
+    <main class="stage">
+      <div id="bubbleWrap" class="bubble-wrap">
+        <div id="speechBubble" class="speech-bubble speaker-both">
+          <div class="bubble-header">
+            <span id="speakerBadge" class="speaker-badge">Jinwoo &amp; Marin</span>
+            <button id="replayBtn" class="replay-btn" title="Replay voice" aria-label="Replay voice">🔊</button>
+          </div>
+          <p id="bubbleText" class="bubble-text">Ready to study? Tap the mic to record your voice or type anything — let’s crush this session together! ⚡✨</p>
+        </div>
+      </div>
+
+      <div id="charactersRow" class="characters-row mode-both">
+        <button id="jinwooActor" class="actor jinwoo-actor" aria-label="Tap Jinwoo">
+          <img id="jinwooImg" class="actor-sprite" src="assets/jinwoo_idle.png" alt="Jinwoo" draggable="false" />
+        </button>
+
+        <button id="marinActor" class="actor marin-actor" aria-label="Tap Marin">
+          <img id="marinImg" class="actor-sprite" src="assets/marin_idle.png" alt="Marin" draggable="false" />
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Controls Dock -->
+    <footer class="control-dock">
+      <div class="quick-chips" aria-label="Quick study prompts">
+        <button class="chip" data-prompt="I need some strong motivation to keep studying right now!">Motivate me ⚡</button>
+        <button class="chip" data-prompt="I'm feeling tired and sleepy right now.">Feeling tired 😴</button>
+        <button class="chip" data-prompt="I'm working on a tough topic, cheer me up!">Tough topic 📚</button>
+        <button class="chip" data-prompt="Let's take a quick break and chat casually!">Break chat ☕</button>
+        <button class="chip" data-prompt="What do you two remember about me so far?">Memory? 🧠</button>
+        <button class="chip" data-prompt="Jinwoo and Marin, give each other a funny roast or compliment!">Banter ✨</button>
+      </div>
+
+      <div class="input-bar">
+        <button id="micBtn" class="mic-btn" title="Tap to record, tap again to send" aria-label="Record voice message">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+          </svg>
+        </button>
+
+        <form id="chatForm" class="chat-form">
+          <input
+            id="textInput"
+            type="text"
+            placeholder="Tell them what you're studying or thinking..."
+            autocomplete="off"
+            enterkeyhint="send"
+          />
+          <button id="sendBtn" class="send-btn" type="submit" aria-label="Send message">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </footer>
+
+    <!-- Settings & Memory Bottom Sheet Modal -->
+    <div id="settingsModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="modal-header">
+          <h2 id="settingsTitle">Gemini Voice &amp; Memory</h2>
+          <button id="closeSettingsBtn" class="close-btn" aria-label="Close settings">✕</button>
+        </div>
+
+        <p class="modal-note">
+          Paste your free Gemini API key from
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>.
+          Stored only in this browser (<code>localStorage</code>).
+        </p>
+
+        <label class="field-label" for="apiKeyInput">Gemini API Key</label>
+        <div class="key-input-row">
+          <input id="apiKeyInput" type="password" placeholder="AIzaSy..." autocomplete="off" />
+          <button id="toggleKeyVisBtn" type="button" class="mini-btn" aria-label="Show or hide key">Show</button>
+        </div>
+
+        <label class="field-label" for="modelSelect">Chat Model</label>
+        <select id="modelSelect" class="field-select">
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Default)</option>
+          <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite (Backup)</option>
+          <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Backup)</option>
+        </select>
+
+        <label class="field-label" for="transcribeSelect">Voice Transcribe Model</label>
+        <select id="transcribeSelect" class="field-select">
+          <option value="gemini-3.5-transcribe">gemini-3.5-transcribe (REST Audio — Best for GitHub Pages)</option>
+          <option value="gemini-transcribe-1">gemini-transcribe-1 (Newer Batch Model)</option>
+        </select>
+
+        <label class="field-label" for="ttsSelect">Gemini TTS Voice Model</label>
+        <select id="ttsSelect" class="field-select">
+          <option value="gemini-3.8-flash-lite-tts">gemini-3.8-flash-lite-tts (Fast &amp; Natural)</option>
+          <option value="gemini-3.8-flash-tts">gemini-3.8-flash-tts (Studio Quality)</option>
+          <option value="browser">Browser Speech Fallback</option>
+        </select>
+
+        <label class="field-label" for="userNameInput">Your Name (optional)</label>
+        <input id="userNameInput" type="text" placeholder="e.g. Alex, Sam, Buddy..." autocomplete="off" />
+
+        <div class="memory-box">
+          <div class="memory-box-header">
+            <span>Study Memory Log</span>
+            <span id="memoryCount" class="mem-badge">0</span>
+          </div>
+          <ul id="memoryList" class="memory-list"></ul>
+        </div>
+
+        <div class="modal-buttons">
+          <button id="saveSettingsBtn" type="button" class="primary-btn">Save &amp; Start Studying</button>
+          <button id="clearChatBtn" type="button" class="secondary-btn">Clear Chat &amp; Memory</button>
+        </div>
+
+        <p id="settingsFeedback" class="settings-feedback"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
